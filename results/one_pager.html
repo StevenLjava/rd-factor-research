@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>研发因子研究 · 一页纸</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 210mm; height: 297mm; padding: 10mm 14mm 9mm;
+    font-family: "PingFang SC", "Songti SC", serif; color: #1a1a1a;
+    font-size: 8.5pt; line-height: 1.42; background: #fff;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-end;
+         border-bottom: 2.2pt solid #1F3B57; padding-bottom: 5pt; }
+  h1 { font-size: 19pt; margin: 0 0 2pt; letter-spacing: .5pt; color: #1F3B57; }
+  .sub { font-size: 9pt; color: #555; }
+  .meta { text-align: right; font-size: 7.6pt; color: #666; line-height: 1.6; }
+  .kpis { display: flex; gap: 6mm; margin: 6mm 0 4mm; }
+  .kpi { flex: 1; border-left: 3pt solid #1F3B57; padding: 1mm 0 1mm 4mm; }
+  .kpi .num { font-size: 18pt; font-weight: 700; color: #1F3B57; letter-spacing: .3pt; }
+  .kpi .lab { font-size: 7.8pt; color: #444; margin-top: 1pt; }
+  .kpi.g { border-color: #1E7B4F; } .kpi.g .num { color: #1E7B4F; }
+  .kpi.r { border-color: #B03A2E; } .kpi.r .num { color: #B03A2E; }
+  h2 { font-size: 10.5pt; color: #1F3B57; margin: 4mm 0 1.5mm;
+       border-bottom: .6pt solid #ccd2d8; padding-bottom: 1pt; }
+  .cols { display: flex; gap: 7mm; }
+  .cols > div { flex: 1; }
+  ol, ul { margin: 0; padding-left: 4.5mm; }
+  li { margin-bottom: 1.4mm; }
+  b { color: #1F3B57; }
+  .figs { margin-top: 2mm; }
+  .fig-wide img { width: 126mm; margin: 0 auto; display: block; }
+  .fig-half img { width: 100%; display: block; }
+  .cap { font-size: 7pt; color: #666; margin-top: .8mm; line-height: 1.35; }
+  .two { display: flex; gap: 5mm; margin-top: 3mm; }
+  .two > div { flex: 1; }
+  .method { margin-top: 2mm; font-size: 7.2pt; color: #333;
+            background: #F3F5F7; border-left: 3pt solid #1F3B57; padding: 2.2mm 3mm; }
+  .foot { margin-top: 2mm;
+          border-top: .6pt solid #ccd2d8; padding-top: 1.6mm;
+          font-size: 7.2pt; color: #666; display: flex; justify-content: space-between; }
+</style></head>
+<body>
+
+<div class="top">
+  <div>
+    <h1>研发因子的定价错配与空头端应用</h1>
+    <div class="sub">A 股 2017–2026 · 77 个口径的系统检验 · 1 个可交付因子 + 1 条风控规则</div>
+  </div>
+  <div class="meta">
+    独立研究 · 因子研究 / 回测 / 工程化<br>
+    Python · pandas · 复现脚本见仓库
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi g"><div class="num">+8.83%</div>
+    <div class="lab">年频最高组超额（扣费 8.77%，t=6.31，8/8 年度为正）</div></div>
+  <div class="kpi"><div class="num">0.154</div>
+    <div class="lab">年频 RankIC（t=8.17；季频 0.1063，t=8.79）</div></div>
+  <div class="kpi r"><div class="num">2.64%</div>
+    <div class="lab">风险剔除层年化超额（中证 1000 真实成分，IR 0.85）</div></div>
+</div>
+
+<h2>核心结论</h2>
+<div class="cols">
+  <div>
+    <ol>
+      <li><b>研发能预测基本面，预测不了股价。</b>研发营收比对 T+1 营收的 RankIC 0.1214，行业中性 0.1033；对股价仅 0.0103（t=0.27）。</li>
+      <li><b>77 个口径只有 1 个通过全部检验：研发市值比。</b>年频 IC 0.1540（t=8.17），行业×规模双重中性后留存 90.8%；另有 2 个口径有条件成立。</li>
+    </ol>
+  </div>
+  <div>
+    <ol start="3">
+      <li><b>信息不对称地集中在空头端。</b>最低 10% 月均 −0.95%（t=−2.10），剔除指数成分后 −0.99%（t=−2.26）；最高组超额接近零。</li>
+      <li><b>失败有结构。</b>“已被定价”29 个 + “方向不稳”17 个，合计六成；技术性失误仅约 8%。命中率 1/77 本身就是新方向的基准率。</li>
+    </ol>
+  </div>
+</div>
+
+<h2>证据</h2>
+<div class="figs fig-wide">
+  <img src="figures/fig10_1_output_map.png" alt="产出结构">
+  <div class="cap">图 1　77 个口径的产出结构：1 个可交付因子、1 条可落地规则、4 个可复用部件</div>
+</div>
+
+<div class="two">
+  <div class="fig-half">
+    <img src="figures/fig6_1_decay.png" alt="逐年衰减">
+    <div class="cap">图 2　多头超额四年降八成，排序能力（秩相关 0.046–0.065）稳定</div>
+  </div>
+  <div class="fig-half">
+    <img src="figures/fig6_3_ladder.png" alt="换仓频率">
+    <div class="cap">图 3　降频不恢复超额：季度/半年/年度净超额 4.82% / 5.18% / 6.30%</div>
+  </div>
+</div>
+
+<h2>适用边界（同样重要）</h2>
+<div class="cols">
+  <div>
+    <ul>
+      <li><b>股票池：</b>超额只在指数成分外的小盘股成立（沪深 300 内 −0.085%/月），大盘蓝筹内会消失。</li>
+      <li><b>宽度：</b>组合需 ≥100 只；集中到 10 只时同口径跑输基准 7.85 个百分点。</li>
+    </ul>
+  </div>
+  <div>
+    <ul>
+      <li><b>统计：</b>剔除层 NW t=1.84，未达 2；65% 超额来自 2026 年 7 月与 10 月两次暴跌，属下跌保护而非稳定收益。</li>
+      <li><b>时间：</b>多头端超额逐年衰减（+0.85%→+0.16%/月），任何对外表述都应带完整序列。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="method">
+  <b>方法：</b>预注册判据 → 五道检验闸门（方向 / 显著性 / 稳健性 / 实现约束 / 组合层面）→ BH-FDR 多重检验校正 →
+  行业与规模双重中性化 → 存活偏差、涨停停牌、次新股、退市回归 → 真实指数成分与权重复算 → 安慰剂对照。
+  样本 5,300 只、229,480 个月度观测、26 个季频截面、8 个年度截面。
+</div>
+
+<div class="foot">
+  <span>数据：A 股全市场 2017–2026（研发、人员、补助、行情、公告日对齐价格、指数成分与权重）</span>
+  <span>代码与复现：github.com/&lt;your-handle&gt;/rd-factor-research</span>
+</div>
+
+</body></html>

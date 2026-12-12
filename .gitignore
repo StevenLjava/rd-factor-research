@@ -1,0 +1,19 @@
+# 构建产物
+build/
+!build/.gitkeep
+
+# 数据：真实数据不公开
+data/
+*.parquet
+!data_sample/
+
+# 凭证
+config/
+*.json
+!results/tables/*.json
+
+# 系统
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
